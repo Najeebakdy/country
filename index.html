@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Country Flag</title>
+</head>
+<style>
+    
+    body{
+        text-align: center;
+        background-color: rgba(127, 255, 212, 0.4);
+       
+    }
+    #details{
+        text-align: left;
+        width: 400px;
+        margin-left: 30rem;
+        
+        
+    }
+    
+    input{
+        height: 20px;
+    }
+   
+   
+</style>
+<body>
+
+  <h2>Search Country with flag</h2>
+
+  <input type="text" id="country" placeholder="Enter country name">
+  <button onclick="getFlag()">Search</button>
+
+  <br><br>
+
+  <img id="flag" width="300"><br><br>
+
+  <p id="details"></p>
+
+  <script>
+    function getFlag() {
+      let countryName = document.getElementById("country").value;
+
+      fetch("https://restcountries.com/v3.1/name/" + countryName)
+        .then((res)=>{
+                console.log(res);
+                return res.json()
+            }).then(data => {
+          let c = data[0];
+
+          document.getElementById("flag").src = c.flags.png;
+
+          let translations = Object.keys(c.translations).join(", ");
+
+          details.innerHTML = `
+            <p><b>Name:</b> ${c.name.common}</p>
+            <p><b>Capital:</b> ${c.capital[0]}</p>
+            <p><b>Alt Spellings:</b> ${c.altSpellings.join(", ")}</p>
+            <p><b>Translations:</b> ${translations}</p>
+            <p><b>Population: </b>${c.population}</p>
+          `;
+        })
+        .catch(() => {
+          document.getElementById("details").innerText = "Country not found";
+        });
+    }
+  </script>
+
+</body>
+</html>
